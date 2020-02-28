@@ -1,5 +1,5 @@
 # Dependencies extractors
-By this functionality only the classes and resources strictly used by an application will extracted and stored in a specified path. At the end of the execution of the task, a script will be created in the destination path to run the application using the extracted classes. **The dependency extractors can also be used to adapt applications written with Java old versions to Java 9 and later**.
+By this functionality only the classes and resources strictly used by an application will extracted and stored in a specified path. At the end of the execution of the task, a script will be created in the destination path to run the application using the extracted classes. **The dependency extractors can also be used to adapt applications written with Java old versions to Java 9 or later**.
 
 The classes that deal the dependencies extraction are:
 1. **org.burningwave.tools.dependencies.Capturer**
@@ -53,7 +53,7 @@ public class DependenciesExtractor {
 }
 ```
 ## Adapter mode
-In this mode you can adapt a Java old version application to Java 9 and later. To use this mode, simply load by using PathHelper the jdk libraries by which the target application was developed and **run the main of the application adapter with a jdk 9 or later**. In the example below we adapt a Java 8 application to Java 9 or later.
+In this mode you can adapt a Java old version application to Java 9 and later. To use this mode simply load, by using PathHelper, the jdk libraries by which the target application was developed and **run the main of the application adapter with a jdk 9 or later**. In the example below we adapt a Java 8 application to Java 9 or later.
 ```java
 package myextractions;
 
