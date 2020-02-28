@@ -36,7 +36,7 @@ public class DependenciesExtractor implements Component {
 		Collection<String> paths = pathHelper.getPaths(PathHelper.MAIN_CLASS_PATHS, PathHelper.MAIN_CLASS_PATHS_EXTENSION);
 		Result result = TwoPassCapturer.getInstance().captureAndStore(
 			//Here you indicate the main class of your application			
-			"my.class.that.contains.a.main.method",
+			"my.class.that.contains.a.MainMethod",
 			paths,
 			//Here you indicate the destination path where extracted classes and resources will be stored	
 			System.getProperty("user.home") + "/Desktop/dependencies",
