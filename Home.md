@@ -14,10 +14,7 @@ package myextraction;
 
 import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
@@ -58,14 +55,11 @@ public class DependenciesExtractor {
 ## Adapter mode
 In this mode you can adapt a Java old version application to Java 9 and later. To use this mode, simply load by using PathHelper the jdk libraries by which the target application was developed and perform the extraction with a jdk 9 or later.
 ```java
-package myextraction;
+package myextractions;
 
 import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 
 import org.burningwave.core.assembler.ComponentContainer;
 import org.burningwave.core.assembler.ComponentSupplier;
@@ -80,6 +74,9 @@ public class DependenciesExtractor {
 		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
 		PathHelper pathHelper = componentSupplier.getPathHelper();
 		Collection<String> paths = pathHelper.getPaths(PathHelper.MAIN_CLASS_PATHS, PathHelper.MAIN_CLASS_PATHS_EXTENSION);
+		String jdk8Home = "C:/Program Files/Java/jdk1.8.0_172";
+		//Add jdk 8 library
+		paths.addAll(pathHelper.loadPaths("dependencies-capturer.additional-resources-path", "//" + jdk8Home + "/jre/lib//children:.*\\.jar;//" + jdk8Home + "/jre/lib/ext//children:.*\\.jar;"));
 		Result result = TwoPassCapturer.getInstance().captureAndStore(
 			//Here you indicate the main class of your application			
 			"my.class.that.contains.a.MainMethod",
