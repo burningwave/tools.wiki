@@ -1,8 +1,10 @@
 # Dependencies extractors
-The classes that deal this type of tasks are
+By this functionality only the classes and resources strictly used by an application will extracted and stored in a specified path. At the end of the execution of the task, a script will be created in the destination path to run the application using the extracted classes. **The dependency extractors can also be used to run applications written with Java 8 on Java 9 and later**
+
+The classes that deal the dependencies extraction
 1. **org.burningwave.tools.dependencies.Capturer**
-2. **org.burningwave.tools.dependencies.TwoPassCapturer)
-This component takes care of extracting and saving in a given path, only the classes and resources used by an application
+2. **org.burningwave.tools.dependencies.TwoPassCapturer**
+
 
 ```java
 package com.mkyong;
