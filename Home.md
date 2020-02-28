@@ -38,12 +38,15 @@ public class DependenciesExtractor implements Component {
 		List<String> _paths = new ArrayList<>(paths);
 		Collections.sort(_paths);
 		Result result = TwoPassCapturer.getInstance().captureAndStore(
-//Here you indicate the main class of your application			
-"my.class.that.contains.a.main.method",
+			//Here you indicate the main class of your application			
+			"my.class.that.contains.a.main.method",
 			paths,
-		//Here you indicate the destination path where extracted classes and resources will be stored	
-System.getProperty("user.home") + "/Desktop/dependencies",
+			//Here you indicate the destination path where extracted classes and resources will be stored	
+			System.getProperty("user.home") + "/Desktop/dependencies",
 			true,
+			//Here you indicate the waiting time after the main of your application has been executed.
+			//This is useful, for example, for spring boot applications to make it possible, once started,
+			//to run rest methods to continue extracting the dependencies
 			0L
 		);
 		result.waitForTaskEnding();
