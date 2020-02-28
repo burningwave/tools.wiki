@@ -1,4 +1,7 @@
-# Dependencies extractors (
+# Dependencies extractors
+The classes that deal this type of tasks are
+1. **org.burningwave.tools.dependencies.Capturer**
+2. **org.burningwave.tools.dependencies.TwoPassCapturer)
 This component takes care of extracting and saving in a given path, only the classes and resources used by an application
 
 ```java
