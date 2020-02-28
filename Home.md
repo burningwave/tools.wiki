@@ -6,7 +6,8 @@ The classes that deal the dependencies extraction are:
 2. **org.burningwave.tools.dependencies.TwoPassCapturer**
 
 It can be used indiscriminately or one or the other class: the first performs a normal scan, the second a deep scan.
-Here an example of the use of org.burningwave.tools.dependencies.TwoPassCapturer in **extraction mode**:
+
+## Extraction mode
 
 ```java
 package myextraction;
