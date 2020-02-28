@@ -12,7 +12,6 @@ Here an example of the use of org.burningwave.tools.dependencies.TwoPassCapturer
 package myextraction;
 
 import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
-import static org.burningwave.core.assembler.StaticComponentsContainer.JVMInfo;
 
 import java.util.ArrayList;
 import java.util.Collection;
