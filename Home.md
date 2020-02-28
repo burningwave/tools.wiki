@@ -26,8 +26,7 @@ import org.burningwave.core.io.PathHelper;
 import org.burningwave.tools.dependencies.Capturer.Result;
 import org.burningwave.tools.dependencies.TwoPassCapturer;
 
-public class DependenciesExtractor implements Component {
-	
+public class DependenciesExtractor implements Component {	
 	
 	public static void main(String[] args) throws Exception {
 		long initialTime = System.currentTimeMillis();
