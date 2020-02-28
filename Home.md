@@ -34,8 +34,6 @@ public class DependenciesExtractor implements Component {
 		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
 		PathHelper pathHelper = componentSupplier.getPathHelper();
 		Collection<String> paths = pathHelper.getPaths(PathHelper.MAIN_CLASS_PATHS, PathHelper.MAIN_CLASS_PATHS_EXTENSION);
-		List<String> _paths = new ArrayList<>(paths);
-		Collections.sort(_paths);
 		Result result = TwoPassCapturer.getInstance().captureAndStore(
 			//Here you indicate the main class of your application			
 			"my.class.that.contains.a.main.method",
