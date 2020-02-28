@@ -5,9 +5,11 @@ The classes that deal the dependencies extraction
 1. **org.burningwave.tools.dependencies.Capturer**
 2. **org.burningwave.tools.dependencies.TwoPassCapturer**
 
+It can be used indiscriminately or one or the other class: the first performs a normal scan, the second a deep scan.
+Here an example of the use of org.burningwave.tools.dependencies.TwoPassCapturer in **extraction mode**:
 
 ```java
-package com.mkyong;
+package myextraction;
 
 import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
 import static org.burningwave.core.assembler.StaticComponentsContainer.JVMInfo;
@@ -33,15 +35,14 @@ public class DependenciesExtractor implements Component {
 		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
 		PathHelper pathHelper = componentSupplier.getPathHelper();
 		Collection<String> paths = pathHelper.getPaths(PathHelper.MAIN_CLASS_PATHS, PathHelper.MAIN_CLASS_PATHS_EXTENSION);
-		if (JVMInfo.getVersion() > 8) {
-			paths.addAll(pathHelper.loadPaths("dependencies-capturer.additional-resources-path", "//${system.properties:java.home}/../1.8.0_172/jre/lib//children:.*\\.jar"));
-		}
 		List<String> _paths = new ArrayList<>(paths);
 		Collections.sort(_paths);
 		Result result = TwoPassCapturer.getInstance().captureAndStore(
-			"com.mkyong.SpringBootWebApplication",
+//Here you indicate the main class of your application			
+"my.class.that.contains.a.main.method",
 			paths,
-			System.getProperty("user.home") + "/Desktop/dependencies",
+		//Here you indicate the destination path where extracted classes and resources will be stored	
+System.getProperty("user.home") + "/Desktop/dependencies",
 			true,
 			0L
 		);
