@@ -6,7 +6,14 @@ The classes that deal the dependencies extraction are:
 2. **org.burningwave.tools.dependencies.TwoPassCapturer**
 
 It can be used indiscriminately or one or the other class: the first performs a normal scan, the second a deep scan.
-
+To use dependencies extractor in your project add this to your pom
+```xml
+<dependency>
+	<groupId>org.burningwave</groupId>
+	<artifactId>tools</artifactId>
+	<version>0.9.9</version>
+</dependency>	
+```
 ## Extractor mode
 
 ```java
