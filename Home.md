@@ -75,36 +75,36 @@ import org.burningwave.core.io.PathHelper;
 import org.burningwave.tools.dependencies.Capturer.Result;
 import org.burningwave.tools.dependencies.TwoPassCapturer;
 
-public class ApplicationAdapter {	
-	
-	public static void main(String[] args) throws Exception {
-		long initialTime = System.currentTimeMillis();
-		ComponentSupplier componentSupplier = ComponentContainer.getInstance();
-		PathHelper pathHelper = componentSupplier.getPathHelper();
-		Collection<String> paths = pathHelper.getPaths(PathHelper.MAIN_CLASS_PATHS, PathHelper.MAIN_CLASS_PATHS_EXTENSION);
-		String jdk8Home = "C:/Program Files/Java/jdk1.8.0_172";
-		//Add jdk 8 library
-		paths.addAll(pathHelper.loadPaths("dependencies-capturer.additional-resources-path", "//" + jdk8Home + "/jre/lib//children:.*\\.jar;//" + jdk8Home + "/jre/lib/ext//children:.*\\.jar;"));
-		Result result = TwoPassCapturer.getInstance().captureAndStore(
-			//Here you indicate the main class of your application			
-			"my.class.that.contains.a.MainMethod",
-			paths,
-			//Here you indicate the destination path where extracted classes and resources will be stored	
-			System.getProperty("user.home") + "/Desktop/dependencies",
-			true,
-			//Here you indicate the waiting time after the main of your application has been executed.
-			//This is useful, for example, for spring boot applications to make it possible, once started,
-			//to run rest methods to continue extracting the dependencies
-			0L
-		);
-		result.waitForTaskEnding();
-		ManagedLoggersRepository.logInfo(DependenciesExtractor.class, "Elapsed time: " + getFormattedDifferenceOfMillis(System.currentTimeMillis(), initialTime));
-	}
-	
-	private static String getFormattedDifferenceOfMillis(long value1, long value2) {
-		String valueFormatted = String.format("%04d", (value1 - value2));
-		return valueFormatted.substring(0, valueFormatted.length() - 3) + "," + valueFormatted.substring(valueFormatted.length() -3);
-	}
+public class ApplicationAdapter {    
+    
+    public static void main(String[] args) throws Exception {
+        long initialTime = System.currentTimeMillis();
+        ComponentSupplier componentSupplier = ComponentContainer.getInstance();
+        PathHelper pathHelper = componentSupplier.getPathHelper();
+        Collection<String> paths = pathHelper.getPaths(PathHelper.MAIN_CLASS_PATHS, PathHelper.MAIN_CLASS_PATHS_EXTENSION);
+        String jdk8Home = "C:/Program Files/Java/jdk1.8.0_172";
+        //Add jdk 8 library
+        paths.addAll(pathHelper.loadPaths("dependencies-capturer.additional-resources-path", "//" + jdk8Home + "/jre/lib//children:.*\\.jar;//" + jdk8Home + "/jre/lib/ext//children:.*\\.jar;"));
+        Result result = TwoPassCapturer.getInstance().captureAndStore(
+            //Here you indicate the main class of your application            
+            "my.class.that.contains.a.MainMethod",
+            paths,
+            //Here you indicate the destination path where extracted classes and resources will be stored    
+            System.getProperty("user.home") + "/Desktop/dependencies",
+            true,
+            //Here you indicate the waiting time after the main of your application has been executed.
+            //This is useful, for example, for spring boot applications to make it possible, once started,
+            //to run rest methods to continue extracting the dependencies
+            0L
+        );
+        result.waitForTaskEnding();
+        ManagedLoggersRepository.logInfo(DependenciesExtractor.class, "Elapsed time: " + getFormattedDifferenceOfMillis(System.currentTimeMillis(), initialTime));
+    }
+    
+    private static String getFormattedDifferenceOfMillis(long value1, long value2) {
+        String valueFormatted = String.format("%04d", (value1 - value2));
+        return valueFormatted.substring(0, valueFormatted.length() - 3) + "," + valueFormatted.substring(valueFormatted.length() -3);
+    }
 
 }
 ```
