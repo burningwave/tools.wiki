@@ -20,7 +20,8 @@ To use dependencies shrinker in your project add this to your pom
 ```java
 package org.burningwave.tools.examples.twopasscapturer;
 
-import static org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
+import static
+    org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
 
 import java.util.Collection;
 
