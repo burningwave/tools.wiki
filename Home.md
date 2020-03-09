@@ -23,7 +23,7 @@ To use dependencies shrinkers in your project add this to your pom:
 package org.burningwave.tools.examples.twopasscapturer;
 
 import static
-    org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
+    org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggersRepository;
 
 import java.util.Collection;
 
@@ -82,7 +82,7 @@ In this mode you can adapt a Java old version application to Java 9 or later. To
 package org.burningwave.tools.examples.twopasscapturer;
 
 import static
-    org.burningwave.core.assembler.StaticComponentsContainer.ManagedLoggersRepository;
+    org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggersRepository;
 
 import java.util.Collection;
 
