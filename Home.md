@@ -12,7 +12,7 @@ To use dependencies shrinkers in your project add this to your pom:
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.9.16</version>
+    <version>0.9.17</version>
 </dependency>	
 ```
 <br/>
