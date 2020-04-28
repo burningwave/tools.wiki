@@ -5,7 +5,7 @@ The classes that deal the dependencies extraction are:
 * **org.burningwave.tools.dependencies.Capturer**
 * **org.burningwave.tools.dependencies.TwoPassCapturer**
 
-It can be used indiscriminately or one or the other class: the first performs a normal scan, the second a deep scan. **when the operations are finished a batch will be generated in the destination path to run your application with the extracted dependencies**
+It can be used indiscriminately or one or the other class: the first performs a normal scan, the second a deep scan. **When the operations are finished a batch will be generated in the destination path to run your application with the extracted dependencies**
 
 To use dependencies shrinkers in your project add this to your pom:
 ```xml
