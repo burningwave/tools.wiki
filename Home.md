@@ -12,7 +12,7 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.9.42</version>
+    <version>0.9.43</version>
 </dependency>	
 ```
 <br/>
@@ -56,6 +56,7 @@ public class DependenciesExtractor {
         );
         result.waitForTaskEnding();
         ManagedLoggersRepository.logInfo(
+            () -> DependenciesExtractor.class.getName(),
             "Elapsed time: " + getFormattedDifferenceOfMillis(
                 System.currentTimeMillis(), initialTime
             )
@@ -120,6 +121,7 @@ public class ApplicationAdapter {
         );
         result.waitForTaskEnding();
         ManagedLoggersRepository.logInfo(
+            () -> ApplicationAdapter.class.getName(),
             "Elapsed time: " + getFormattedDifferenceOfMillis(
                 System.currentTimeMillis(),
                 initialTime
