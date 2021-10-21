@@ -12,7 +12,7 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.10.29</version>
+    <version>0.10.34</version>
 </dependency>	
 ```
 <br/>
