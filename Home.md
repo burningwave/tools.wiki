@@ -12,7 +12,7 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.10.71</version>
+    <version>0.10.77</version>
 </dependency>	
 ```
 <br/>
@@ -23,7 +23,7 @@ To use this mode simply pass to the method **captureAndStore**, as first paramet
 package org.burningwave.tools.examples.twopasscapturer;
 
 import static
-    org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggersRepository;
+    org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggerRepository;
 
 import java.util.Collection;
 
@@ -55,7 +55,7 @@ public class DependenciesExtractor {
             0L
         );
         result.waitForTaskEnding();
-        ManagedLoggersRepository.logInfo(
+        ManagedLoggerRepository.logInfo(
             () -> DependenciesExtractor.class.getName(),
             "Elapsed time: " + getFormattedDifferenceOfMillis(
                 System.currentTimeMillis(), initialTime
@@ -79,7 +79,7 @@ In this mode you can adapt a Java old version application to Java 9 or later. To
 package org.burningwave.tools.examples.twopasscapturer;
 
 import static
-    org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggersRepository;
+    org.burningwave.core.assembler.StaticComponentContainer.ManagedLoggerRepository;
 
 import java.util.Collection;
 
@@ -120,7 +120,7 @@ public class ApplicationAdapter {
             0L
         );
         result.waitForTaskEnding();
-        ManagedLoggersRepository.logInfo(
+        ManagedLoggerRepository.logInfo(
             () -> ApplicationAdapter.class.getName(),
             "Elapsed time: " + getFormattedDifferenceOfMillis(
                 System.currentTimeMillis(),
