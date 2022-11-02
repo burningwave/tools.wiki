@@ -12,7 +12,7 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.23.0</version>
+    <version>0.23.1</version>
 </dependency>	
 ```
 <br/>
@@ -71,6 +71,7 @@ public class DependenciesExtractor {
 
 }
 ```
+
 <br/>
 
 ## Adapter mode
@@ -137,3 +138,55 @@ public class ApplicationAdapter {
 
 }
 ```
+
+
+<br />
+
+# Configuring host resolution
+
+With the **`org.burningwave.tools.net.HostResolutionRequestInterceptor`** you can modify the local machine's default host name resolution in a universal way:
+
+```java
+Map<String, String> hostAliases = new LinkedHashMap<>();
+hostAliases.put("my.hostname.one", "123.123.123.123");
+
+//Installing the host resolvers
+HostResolutionRequestInterceptor.INSTANCE.install(
+    new MappedHostResolver(hostAliases),
+    //This is the system default resolving wrapper
+    DefaultHostResolver.INSTANCE
+);
+
+InetAddress inetAddress = InetAddress.getByName("my.hostname.one");
+```
+
+You can also define a new custom Resolver by implementing the **`org.burningwave.tools.net.HostResolver`** interface:
+```java
+//Installing the host resolvers
+HostResolutionRequestInterceptor.INSTANCE.install(
+    new HostResolver() {
+
+        @Override
+        public Collection<InetAddress> getAllAddressesForHostName(Map<String, Object> arguments) {
+            ...
+        }
+
+        @Override
+        public Collection<String> getAllHostNamesForHostAddress(Map<String, Object> arguments) {
+            ...
+        }
+				
+    },
+    //This is the system default resolving wrapper
+    DefaultHostResolver.INSTANCE
+);
+```
+
+<br>
+
+# <a name="Ask-for-assistance"></a>Ask for assistance
+**For assistance you can**:
+* [subscribe](https://www.burningwave.org/registration/) to the [forum](https://www.burningwave.org/forum/) and then ask in the topic ["How to do?"](https://www.burningwave.org/forum/forum/how-to-do-2/)
+* [open a discussion](https://github.com/burningwave/tools/discussions) here on GitHub
+* [report a bug](https://github.com/burningwave/tools/issues)
+* ask on [Stack Overflow](https://stackoverflow.com/search?q=burningwave)
