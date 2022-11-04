@@ -12,7 +12,7 @@ To include Burningwave Core library in your projects simply use with **Apache Ma
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.24.0</version>
+    <version>0.25.0</version>
 </dependency>	
 ```
 <br/>
@@ -159,25 +159,45 @@ HostResolutionRequestInterceptor.INSTANCE.install(
 
 InetAddress inetAddress = InetAddress.getByName("my.hostname.one");
 ```
+<br/>
 
-You can also define a new custom Resolver by implementing the **`org.burningwave.tools.net.HostResolver`** interface:
+## Host resolution via DNS server
+
+Burningwave Tools provides also a DNS client for host resolution:
+
 ```java
-//Installing the host resolvers
+HostResolutionRequestInterceptor.INSTANCE.install(
+    new DNSClientHostResolver("208.67.222.222"), //Open DNS server
+    new DNSClientHostResolver("208.67.222.220"), //Open DNS server
+    new DNSClientHostResolver("8.8.8.8"), //Google DNS server
+    new DNSClientHostResolver("8.8.4.4"), //Google DNS server
+    DefaultHostResolver.INSTANCE
+);
+InetAddress inetAddress = InetAddress.getByName("github.com");
+```
+<br/>
+
+## Implement a custom host resolver
+
+You can also define a new custom resolver by implementing the **`org.burningwave.tools.net.HostResolver`** interface:
+```java
 HostResolutionRequestInterceptor.INSTANCE.install(
     new HostResolver() {
 
         @Override
-        public Collection<InetAddress> getAllAddressesForHostName(Map<String, Object> arguments) {
-            ...
+        public Collection<InetAddress> getAllAddressesForHostName(Map<String, Object> argumentMap) {
+            String hostName = (String)super.getMethodArguments(argumentMap)[0]
+            //Do the stuff...
         }
 
         @Override
-        public Collection<String> getAllHostNamesForHostAddress(Map<String, Object> arguments) {
-            ...
+        public Collection<String> getAllHostNamesForHostAddress(Map<String, Object> argumentMap) {
+            byte[] iPAddressAsByteArray = (byte[])super.getMethodArguments(argumentMap)[0];
+            String iPAddress = IPAddressUtil.INSTANCE.numericToTextFormat(iPAddressAsByteArray);
+            //Do the stuff...
         }
 				
     },
-    //This is the system default resolving wrapper
     DefaultHostResolver.INSTANCE
 );
 ```
