@@ -12,7 +12,7 @@ To include Burningwave Tools in your projects simply use with **Apache Maven**:
 <dependency>
     <groupId>org.burningwave</groupId>
     <artifactId>tools</artifactId>
-    <version>0.28.3</version>
+    <version>0.28.4</version>
 </dependency>	
 ```
 <br/>
